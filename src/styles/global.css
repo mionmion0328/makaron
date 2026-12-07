@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Zen Maru Gothic", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+
+  --color-sky-milk: #f7fbff;
+  --color-sky-cloud: #eef7ff;
+  --color-sky-pastel: #cdeaff;
+  --color-sky-soft: #96d4ff;
+  --color-sky-ribbon: #5bb4f0;
+  --color-sky-ink: #2c6e9e;
+
+  --color-pink-pastel: #ffe3ee;
+  --color-pink-cheek: #ffb8d2;
+  --color-pink-berry: #d15887;
+
+  --color-lavender-pastel: #efe9ff;
+  --color-cream-pastel: #fff7d6;
+  --color-cocoa: #464353;
+  --color-cocoa-light: #6e6a7c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--color-cocoa);
+    background-color: var(--color-sky-milk);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(205, 234, 255, 0.55) 0%, transparent 32%),
+      radial-gradient(circle at 88% 14%, rgba(255, 227, 238, 0.55) 0%, transparent 28%),
+      radial-gradient(circle at 80% 82%, rgba(239, 233, 255, 0.5) 0%, transparent 34%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+.cloud-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #d9efff;
+  box-shadow: 0 10px 30px -12px rgba(91, 180, 240, 0.22);
+}
+
+.cloud-card-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.cloud-card-hover:hover {
+  transform: translateY(-3px);
+  border-color: #96d4ff;
+  box-shadow: 0 16px 34px -12px rgba(91, 180, 240, 0.34);
+}
+
+/* 記事本文用タイポグラフィ */
+.article-body {
+  color: var(--color-cocoa);
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.article-body h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-sky-ink);
+  margin-top: 2.25rem;
+  margin-bottom: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  background: linear-gradient(90deg, #eef7ff 0%, rgba(255, 227, 238, 0.45) 100%);
+  border-left: 4px solid var(--color-sky-ribbon);
+  border-radius: 0.75rem;
+}
+
+.article-body h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-cocoa);
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.article-body p {
+  margin-bottom: 1.2rem;
+}
+
+.article-body ul,
+.article-body ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.article-body ul {
+  list-style-type: disc;
+}
+
+.article-body ol {
+  list-style-type: decimal;
+}
+
+.article-body li {
+  margin-bottom: 0.4rem;
+}
+
+.article-body li::marker {
+  color: var(--color-sky-ribbon);
+}
+
+.article-body blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #fff7fa;
+  border-left: 4px solid var(--color-pink-cheek);
+  border-radius: 0.75rem;
+  color: var(--color-cocoa-light);
+}
+
+.article-body code {
+  background-color: #eef7ff;
+  color: var(--color-sky-ink);
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.4rem;
+  font-size: 0.9em;
+}
+
+.article-body a {
+  color: var(--color-sky-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-pink-cheek);
+  text-underline-offset: 4px;
+}

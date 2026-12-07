@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description="まかろんの日記帳へのお問い合わせ・お便り送信ページです。"
+>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <header class="text-center">
+      <p class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-ink bg-sky-pastel/70 px-3.5 py-1 rounded-full mb-3">
+        <span aria-hidden="true">✉</span> Contact
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-cocoa">おといあわせ</h1>
+      <p class="text-sm text-cocoa-light mt-2">
+        ブログへのご感想やおすすめのスイーツ・カフェ情報など、お気軽にお便りください。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- お問い合わせフォーム -->
+      <section class="md:col-span-2 cloud-card rounded-[2rem] p-6 sm:p-8">
+        <form id="contact-form" class="space-y-5" novalidate>
+          <div>
+            <label for="name" class="block text-sm font-bold text-cocoa mb-1.5">
+              お名前 <span class="text-pink-berry text-xs">（必須）</span>
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="例：みるく"
+              class="w-full px-4 py-2.5 rounded-2xl bg-sky-milk border-2 border-sky-pastel focus:border-sky-ribbon focus:outline-none text-sm text-cocoa transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-bold text-cocoa mb-1.5">
+              メールアドレス <span class="text-pink-berry text-xs">（必須）</span>
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="example@macaron.jp"
+              class="w-full px-4 py-2.5 rounded-2xl bg-sky-milk border-2 border-sky-pastel focus:border-sky-ribbon focus:outline-none text-sm text-cocoa transition-colors"
+            />
+          </div>
+
+          <div>
+            <label for="subject" class="block text-sm font-bold text-cocoa mb-1.5">
+              ご用件
+            </label>
+            <select
+              id="subject"
+              name="subject"
+              class="w-full px-4 py-2.5 rounded-2xl bg-sky-milk border-2 border-sky-pastel focus:border-sky-ribbon focus:outline-none text-sm text-cocoa transition-colors"
+            >
+              <option value="ブログの感想">ブログの感想</option>
+              <option value="おすすめのカフェ・おやつ">おすすめのカフェ・おやつ</option>
+              <option value="記事の内容について">記事の内容について</option>
+              <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-bold text-cocoa mb-1.5">
+              メッセージ <span class="text-pink-berry text-xs">（必須）</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              placeholder="こんにちは！いつも楽しみに読んでいます。"
+              class="w-full px-4 py-3 rounded-2xl bg-sky-milk border-2 border-sky-pastel focus:border-sky-ribbon focus:outline-none text-sm text-cocoa transition-colors resize-y"
+            ></textarea>
+          </div>
+
+          <!-- バリデーションエラー表示 -->
+          <p
+            id="form-error"
+            role="alert"
+            class="hidden text-xs sm:text-sm font-bold text-pink-berry bg-pink-pastel/70 px-4 py-2.5 rounded-2xl"
+          ></p>
+
+          <!-- 送信完了表示 -->
+          <div
+            id="form-success"
+            role="status"
+            class="hidden rounded-2xl bg-sky-cloud border-2 border-sky-soft p-4 text-sm text-sky-ink"
+          >
+            <p class="font-bold mb-1">お便りありがとうございます！（送信デモ）</p>
+            <p class="text-xs text-cocoa-light leading-relaxed">
+              入力内容の確認が完了しました。静的サイトのため実際のメール送信は行われていませんが、メッセージの受付画面として動作しています。
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full sm:w-auto px-7 py-3 rounded-full bg-sky-ribbon hover:bg-sky-ink text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
+          >
+            お便りを送信する
+          </button>
+        </form>
+      </section>
+
+      <!-- サイド案内 -->
+      <aside class="space-y-5">
+        <div class="cloud-card rounded-3xl p-5 bg-gradient-to-b from-white to-pink-pastel/25">
+          <h2 class="text-base font-bold text-cocoa mb-2 flex items-center gap-1.5">
+            <span aria-hidden="true">☁</span> お返事について
+          </h2>
+          <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed">
+            いただいたメッセージには、2〜3日以内にお返事できるよう心がけています。紅茶を飲みながらゆっくり読ませていただきます。
+          </p>
+        </div>
+
+        <div class="cloud-card rounded-3xl p-5 bg-cream-pastel/45">
+          <h2 class="text-base font-bold text-cocoa mb-2 flex items-center gap-1.5">
+            <span aria-hidden="true">✿</span> お知らせ
+          </h2>
+          <p class="text-xs sm:text-sm text-cocoa-light leading-relaxed">
+            このフォームは最小限の JavaScript による入力チェックと確認表示のみを行うデモ仕様です。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const nameInput = document.getElementById('name') as HTMLInputElement | null;
+  const emailInput = document.getElementById('email') as HTMLInputElement | null;
+  const messageInput = document.getElementById('message') as HTMLTextAreaElement | null;
+  const errorEl = document.getElementById('form-error');
+  const successEl = document.getElementById('form-success');
+
+  if (form && nameInput && emailInput && messageInput && errorEl && successEl) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      errorEl.classList.add('hidden');
+      successEl.classList.add('hidden');
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) {
+        errorEl.textContent = 'お名前を入力してください。';
+        errorEl.classList.remove('hidden');
+        nameInput.focus();
+        return;
+      }
+
+      if (!email || !emailPattern.test(email)) {
+        errorEl.textContent = '正しい形式のメールアドレスを入力してください。';
+        errorEl.classList.remove('hidden');
+        emailInput.focus();
+        return;
+      }
+
+      if (message.length < 5) {
+        errorEl.textContent = 'メッセージは5文字以上で入力してください。';
+        errorEl.classList.remove('hidden');
+        messageInput.focus();
+        return;
+      }
+
+      successEl.classList.remove('hidden');
+      form.reset();
+    });
+  }
+</script>

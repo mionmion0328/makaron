@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const favorites = [
+  { label: '飲みもの', value: 'アールグレイのミルクティー・カフェラテ' },
+  { label: 'おやつ', value: '焼きたてのシナモンロール・マカロン' },
+  { label: 'すきな色', value: '空色パステル・ミルキーホワイト・さくらピンク' },
+  { label: '休日のすごしかた', value: 'カフェめぐり・文房具あつめ・ちいさな工作' },
+];
+
+const interests = [
+  'Webデザイン',
+  'Astro / HTML / CSS',
+  'カフェ日記',
+  'おうちお菓子づくり',
+  'パステル文房具',
+  '写真とメモ',
+];
+---
+
+<BaseLayout
+  title="About"
+  description="「まかろんの日記帳」を書いているまかろんのプロフィールページです。"
+>
+  <div class="max-w-3xl mx-auto space-y-8">
+    <!-- ページ見出し -->
+    <header class="text-center">
+      <p class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-ink bg-sky-pastel/70 px-3.5 py-1 rounded-full mb-3">
+        <span aria-hidden="true">☁</span> About Me
+      </p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-cocoa">まかろんについて</h1>
+      <p class="text-sm text-cocoa-light mt-2">
+        このブログを書いている人の紹介と、好きなものたちの記録です。
+      </p>
+    </header>
+
+    <!-- プロフィールカード -->
+    <section class="cloud-card rounded-[2rem] p-6 sm:p-9">
+      <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+        <div class="shrink-0 w-28 h-28 rounded-full bg-gradient-to-br from-sky-cloud via-white to-pink-pastel border-4 border-sky-pastel flex items-center justify-center shadow-sm">
+          <svg class="w-18 h-18" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path
+              d="M17 43h29a9.5 9.5 0 0 0 1.6-18.87A13 13 0 0 0 22.2 20.8 10.5 10.5 0 0 0 17 43Z"
+              fill="#FFFFFF"
+              stroke="#5BB4F0"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            />
+            <circle cx="26" cy="32" r="2.2" fill="#464353" />
+            <circle cx="38" cy="32" r="2.2" fill="#464353" />
+            <ellipse cx="22.5" cy="35.5" rx="2.7" ry="1.6" fill="#FFB8D2" />
+            <ellipse cx="41.5" cy="35.5" rx="2.7" ry="1.6" fill="#FFB8D2" />
+          </svg>
+        </div>
+
+        <div class="text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2">
+            <h2 class="text-xl font-bold text-cocoa">まかろん</h2>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-pink-pastel text-pink-berry">
+              ブロガー / ものづくり好き
+            </span>
+          </div>
+          <p class="text-sm sm:text-base text-cocoa-light leading-relaxed mb-4">
+            こんにちは、まかろんです。ふだんは Web まわりのデザインやコードを書く仕事をしながら、休日に甘いものを食べたり、のんびりお散歩したりするのが日課です。
+          </p>
+          <p class="text-sm sm:text-base text-cocoa-light leading-relaxed">
+            SNS の流れが速い毎日の中で、自分のペースで好きなことを残しておける「ひみつの隠れ家」みたいな場所がほしくて、このブログを作りました。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 好きなものリスト -->
+    <section class="cloud-card rounded-[2rem] p-6 sm:p-9">
+      <h2 class="text-lg sm:text-xl font-bold text-cocoa mb-5 flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-pink-pastel text-pink-berry text-xs" aria-hidden="true">
+          ♡
+        </span>
+        すきなものノート
+      </h2>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {
+          favorites.map((item) => (
+            <div class="rounded-2xl bg-sky-cloud/70 border border-sky-pastel/80 p-4">
+              <dt class="text-xs font-bold text-sky-ink mb-1">{item.label}</dt>
+              <dd class="text-sm font-medium text-cocoa">{item.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <!-- このブログと興味のあること -->
+    <section class="cloud-card rounded-[2rem] p-6 sm:p-9">
+      <h2 class="text-lg sm:text-xl font-bold text-cocoa mb-4 flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-cream-pastel text-cocoa text-xs" aria-hidden="true">
+          ✿
+        </span>
+        書いているテーマ・興味
+      </h2>
+      <p class="text-sm text-cocoa-light leading-relaxed mb-5">
+        「読んでくれた人の心がちょっと軽くなるような日記」を目標に、暮らしのメモや軽やかな Web 制作の工夫を書いています。
+      </p>
+      <div class="flex flex-wrap gap-2 mb-6">
+        {
+          interests.map((tag) => (
+            <span class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full bg-lavender-pastel text-cocoa border border-sky-pastel/50">
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="pt-5 border-t border-sky-pastel/60 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-sm text-cocoa-light">感想やメッセージはこちらからお気軽にどうぞ。</p>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-sky-ribbon text-white font-bold text-sm hover:bg-sky-ink transition-colors"
+        >
+          Contact ページへ →
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

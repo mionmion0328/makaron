@@ -1,0 +1,89 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.pubDate.toLocaleDateString('ja-JP', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article class="max-w-3xl mx-auto">
+    <div class="mb-6">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 text-sm font-bold text-sky-ink bg-white/90 px-4 py-1.5 rounded-full border border-sky-pastel hover:bg-sky-cloud transition-colors"
+      >
+        <span aria-hidden="true">←</span> トップへもどる
+      </a>
+    </div>
+
+    <div class="cloud-card rounded-[2rem] p-6 sm:p-10">
+      <header class="pb-6 mb-8 border-b-2 border-sky-pastel/60">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs mb-4">
+          <time
+            datetime={post.data.pubDate.toISOString()}
+            class="inline-flex items-center gap-1.5 font-bold text-sky-ink bg-sky-cloud px-3 py-1 rounded-full"
+          >
+            <span aria-hidden="true">☁</span>
+            {formattedDate}
+          </time>
+          {
+            post.data.readingTime && (
+              <span class="bg-cream-pastel text-cocoa font-bold px-3 py-1 rounded-full">
+                読了目安：{post.data.readingTime}
+              </span>
+            )
+          }
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-bold text-cocoa leading-snug mb-4">
+          {post.data.title}
+        </h1>
+
+        <p class="text-sm sm:text-base text-cocoa-light leading-relaxed mb-4">
+          {post.data.description}
+        </p>
+
+        <div class="flex flex-wrap gap-2">
+          {
+            post.data.tags.map((tag) => (
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-pink-pastel/80 text-pink-berry">
+                #{tag}
+              </span>
+            ))
+          }
+        </div>
+      </header>
+
+      <div class="article-body">
+        <Content />
+      </div>
+
+      <footer class="mt-10 pt-6 border-t-2 border-sky-pastel/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-cocoa-light">
+          読んでくださってありがとうございます ♡（まかろん）
+        </p>
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-sky-pastel/80 text-sky-ink font-bold text-sm hover:bg-sky-soft/70 transition-colors"
+        >
+          日記の一覧へもどる
+        </a>
+      </footer>
+    </div>
+  </article>
+</BaseLayout>
