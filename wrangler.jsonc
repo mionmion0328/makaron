@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers 静的サイト（Static Assets）公開設定
+  "name": "makaron",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}
